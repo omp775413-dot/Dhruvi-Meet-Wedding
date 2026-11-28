@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Serif Gujarati", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-gujarati: "Noto Serif Gujarati", "Noto Sans Gujarati", serif;
+}
+
+@keyframes golden-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes mirror-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #07100D;
+    color: #FAF5EB;
+  }
+
+  .perspective-1400 {
+    perspective: 1400px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .animate-golden-twinkle {
+    animation: golden-twinkle 3.2s ease-in-out infinite;
+  }
+
+  .animate-gentle-sway {
+    transform-origin: top center;
+    animation: gentle-sway 4.4s ease-in-out infinite;
+  }
+
+  .animate-mirror-sheen {
+    animation: mirror-sheen 3.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-golden-twinkle,
+    .animate-gentle-sway,
+    .animate-mirror-sheen {
+      animation: none !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

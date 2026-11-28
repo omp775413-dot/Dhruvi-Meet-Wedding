@@ -1,0 +1,6 @@
+{
+  "name": "Dhruvi& Meet — Wedding Invitation",
+  "description": "Wedding invitation, weekend schedule, travel guide, and RSVP for Clara Vance and Julian Moreau at Villa Balbiano, Lake Como.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
